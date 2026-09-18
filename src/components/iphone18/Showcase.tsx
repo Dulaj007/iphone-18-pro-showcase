@@ -1,0 +1,42 @@
+"use client";
+
+import dynamic from "next/dynamic";
+import { Component, ReactNode, useRef, useState } from "react";
+import { ActivityName, activities, apertures, finishes } from "./content";
+import "./showcase.css";
+
+// WebGL only works in the browser. The text is readable before the 3D arrives.
+const Stage = dynamic(() => import("./stage/Stage"), { ssr: false });
+
+/** Without WebGL the page still works, just without the 3D objects. */
+class StageBoundary extends Component<{ children: ReactNode }, { failed: boolean }> {
+  state = { failed: false };
+  static getDerivedStateFromError() {
+    return { failed: true };
+  }
+  render() {
+    return this.state.failed ? null : this.props.children;
+  }
+}
+
+/** The complete iPhone 18 Pro page. Holds the few choices the 3D stage reacts to. */
+export default function Showcase() {
+  const [finish] = useState(finishes[0]);
+  const [aperture] = useState(apertures[1].f);
+  const [shown] = useState<ActivityName[]>(activities.map(({ name }) => name));
+
+  // Rotation lives in a ref because it changes many times per second.
+  const spin = useRef(0);
+
+  return (
+    <div className="ip18" data-finish={finish.name}>
+      <div className="ip18-stage" aria-hidden="true">
+        <StageBoundary>
+          <Stage finish={finish} aperture={aperture} shown={shown} spin={spin} />
+        </StageBoundary>
+      </div>
+      <main>
+      </main>
+    </div>
+  );
+}

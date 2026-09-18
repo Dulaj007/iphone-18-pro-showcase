@@ -1,3 +1,5 @@
+import Showcase from "@/components/iphone18/Showcase";
+
 export default function Home() {
-  return <h1>iPhone 18 Pro</h1>;
+  return <Showcase />;
 }
