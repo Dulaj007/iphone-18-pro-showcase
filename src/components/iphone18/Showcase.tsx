@@ -3,6 +3,8 @@
 import dynamic from "next/dynamic";
 import { Component, ReactNode, useRef, useState } from "react";
 import { ActivityName, activities, apertures, finishes } from "./content";
+import Header from "./sections/Header";
+import Hero from "./sections/Hero";
 import "./showcase.css";
 
 // WebGL only works in the browser. The text is readable before the 3D arrives.
@@ -21,7 +23,7 @@ class StageBoundary extends Component<{ children: ReactNode }, { failed: boolean
 
 /** The complete iPhone 18 Pro page. Holds the few choices the 3D stage reacts to. */
 export default function Showcase() {
-  const [finish] = useState(finishes[0]);
+  const [finish, setFinish] = useState(finishes[0]);
   const [aperture] = useState(apertures[1].f);
   const [shown] = useState<ActivityName[]>(activities.map(({ name }) => name));
 
@@ -35,7 +37,9 @@ export default function Showcase() {
           <Stage finish={finish} aperture={aperture} shown={shown} spin={spin} />
         </StageBoundary>
       </div>
+      <Header />
       <main>
+        <Hero finish={finish} onFinish={setFinish} />
       </main>
     </div>
   );

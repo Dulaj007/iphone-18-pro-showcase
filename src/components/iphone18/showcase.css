@@ -38,6 +38,33 @@
   background: radial-gradient(circle at 72% 46%, var(--wall), transparent 52%);
 }
 
+/* ---------- Header ---------- */
+.ip18-header {
+  position: fixed; inset: 0 0 auto; z-index: 5;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 14px var(--gutter); pointer-events: none;
+}
+.ip18-header a { pointer-events: auto; text-decoration: none; }
+.ip18-brand { font-weight: 700; font-size: 19px; letter-spacing: -0.02em; padding: 8px 0; }
+.ip18-header nav { display: flex; gap: 4px; }
+.ip18-header nav a { padding: 10px 12px; font-size: 15px; border-radius: 99px; }
+.ip18-header nav a:hover { background: var(--line); }
+
+/* ---------- Hero ---------- */
+/* No z-index on the section: the title goes behind the canvas, the rest in front */
+.ip18-hero { position: relative; height: 100svh; min-height: 560px; }
+.ip18-hero h1 {
+  position: absolute; z-index: 0; left: calc(var(--gutter) - 0.05em); top: 50%; translate: 0 -56%;
+  font-size: min(21vw, 38svh); font-weight: 700; line-height: 0.84; letter-spacing: -0.06em;
+}
+.ip18-hero h1 span { display: block; }
+.ip18-hero-foot {
+  position: absolute; z-index: 2; inset: auto var(--gutter) 34px;
+  display: flex; flex-direction: column; gap: 18px; max-width: 390px;
+}
+.ip18-hero-foot p { font-size: 19px; line-height: 1.35; }
+.ip18-row { display: flex; align-items: center; gap: 14px; }
+
 /* ---------- Controls ---------- */
 .ip18-finishes { display: flex; gap: 6px; }
 .ip18-finishes label, .ip18-stops label { position: relative; }
@@ -58,3 +85,36 @@
   background: transparent; color: inherit; font: inherit; font-weight: 600; cursor: pointer;
 }
 .ip18-toggles button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+
+/* ---------- Phones and narrow windows: 3D on top, text below ---------- */
+@media (max-aspect-ratio: 95/100), (max-width: 760px) {
+  .ip18 { font-size: 16px; }
+  .ip18-header nav a:not(:first-child):not(:last-child) { display: none; }
+  .ip18-hero h1 { top: 74px; translate: none; font-size: 26vw; }
+  .ip18-hero-foot { bottom: 84px; gap: 10px; }
+  .ip18-hero-foot p { font-size: 17px; }
+  .ip18::before { background: radial-gradient(circle at 50% 30%, var(--wall), transparent 60%); }
+  .ip18-pin { align-items: flex-end; padding-bottom: 84px; }
+  /* The text covers the lower part of the 3D object with a soft edge */
+  .ip18-pin:not(.ip18-center) { padding-bottom: 0; }
+  .ip18-center { align-items: center; }
+  .ip18-copy { width: auto; flex: 1; gap: 12px; margin-inline: calc(var(--gutter) * -1); padding: 64px var(--gutter) 84px; background: linear-gradient(transparent, var(--bg) 64px); }
+  .ip18 h2 { font-size: clamp(29px, 8.4vw, 46px); }
+  .ip18-center h2 { top: 76px; translate: none; font-size: 20vw; }
+  .ip18-photo { max-height: 21svh; border-radius: 14px; }
+  .ip18-stops span { height: 46px; }
+  .ip18-lenses li { grid-template-columns: 58px 1fr; padding: 7px 0; }
+  .ip18-lenses b { font-size: 20px; }
+  .ip18-lenses span { font-size: 14px; }
+  .ip18-lenses i { height: 4px; margin-top: 4px; }
+  .ip18-facts { gap: 10px 18px; }
+  .ip18-facts dd { font-size: 14px; }
+  .ip18-track { height: 24px; }
+  .ip18-specs { padding-top: 84px; }
+  .ip18-specs table { font-size: 14px; }
+  .ip18-footer { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ip18, .ip18 * { transition: none !important; }
+}
