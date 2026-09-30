@@ -6,6 +6,8 @@ import { ActivityName, activities, apertures, finishes } from "./content";
 import ApertureSection from "./sections/ApertureSection";
 import Header from "./sections/Header";
 import Hero from "./sections/Hero";
+import IslandSection from "./sections/IslandSection";
+import LensesSection from "./sections/LensesSection";
 import "./showcase.css";
 
 // WebGL only works in the browser. The text is readable before the 3D arrives.
@@ -26,10 +28,18 @@ class StageBoundary extends Component<{ children: ReactNode }, { failed: boolean
 export default function Showcase() {
   const [finish, setFinish] = useState(finishes[0]);
   const [aperture, setAperture] = useState(apertures[1].f);
-  const [shown] = useState<ActivityName[]>(activities.map(({ name }) => name));
+  const [shown, setShown] = useState<ActivityName[]>(activities.map(({ name }) => name));
 
   // Rotation lives in a ref because it changes many times per second.
   const spin = useRef(0);
+
+  // Keeps the activities in their original order
+  const toggleActivity = (name: ActivityName) =>
+    setShown((current) =>
+      activities
+        .map((activity) => activity.name)
+        .filter((item) => (item === name ? !current.includes(item) : current.includes(item)))
+    );
 
   return (
     <div className="ip18" data-finish={finish.name}>
@@ -42,6 +52,8 @@ export default function Showcase() {
       <main>
         <Hero finish={finish} onFinish={setFinish} />
         <ApertureSection value={aperture} onChange={setAperture} />
+        <LensesSection />
+        <IslandSection shown={shown} onToggle={toggleActivity} />
       </main>
     </div>
   );
