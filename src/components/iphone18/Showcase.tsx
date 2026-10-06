@@ -4,6 +4,8 @@ import dynamic from "next/dynamic";
 import { Component, ReactNode, useRef, useState } from "react";
 import { ActivityName, activities, apertures, finishes } from "./content";
 import ApertureSection from "./sections/ApertureSection";
+import BatterySection from "./sections/BatterySection";
+import ChipSection from "./sections/ChipSection";
 import Header from "./sections/Header";
 import Hero from "./sections/Hero";
 import IslandSection from "./sections/IslandSection";
@@ -54,6 +56,8 @@ export default function Showcase() {
         <ApertureSection value={aperture} onChange={setAperture} />
         <LensesSection />
         <IslandSection shown={shown} onToggle={toggleActivity} />
+        <ChipSection />
+        <BatterySection />
       </main>
     </div>
   );
