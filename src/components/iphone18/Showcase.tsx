@@ -1,15 +1,18 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { Component, ReactNode, useRef, useState } from "react";
+import { Component, ReactNode, useCallback, useRef, useState } from "react";
 import { ActivityName, activities, apertures, finishes } from "./content";
 import ApertureSection from "./sections/ApertureSection";
 import BatterySection from "./sections/BatterySection";
 import ChipSection from "./sections/ChipSection";
+import FinishSection from "./sections/FinishSection";
 import Header from "./sections/Header";
 import Hero from "./sections/Hero";
 import IslandSection from "./sections/IslandSection";
 import LensesSection from "./sections/LensesSection";
+import SiteFooter from "./sections/SiteFooter";
+import SpecsSection from "./sections/SpecsSection";
 import "./showcase.css";
 
 // WebGL only works in the browser. The text is readable before the 3D arrives.
@@ -34,6 +37,7 @@ export default function Showcase() {
 
   // Rotation lives in a ref because it changes many times per second.
   const spin = useRef(0);
+  const requestFrame = useCallback(() => window.dispatchEvent(new Event("scroll")), []);
 
   // Keeps the activities in their original order
   const toggleActivity = (name: ActivityName) =>
@@ -58,7 +62,10 @@ export default function Showcase() {
         <IslandSection shown={shown} onToggle={toggleActivity} />
         <ChipSection />
         <BatterySection />
+        <FinishSection finish={finish} onFinish={setFinish} spin={spin} onSpin={requestFrame} />
+        <SpecsSection />
       </main>
+      <SiteFooter />
     </div>
   );
 }
