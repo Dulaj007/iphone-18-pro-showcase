@@ -5,6 +5,7 @@ import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { RefObject, Suspense, useRef, useState } from "react";
 import * as THREE from "three";
 import { ActivityName, chapters, Finish } from "../content";
+import Aperture from "./Aperture";
 import Phone from "./Phone";
 import { poseAt, presence } from "./poses";
 import useChapterPosition from "./useChapterPosition";
@@ -17,11 +18,12 @@ export type StageProps = {
   spin: RefObject<number>; // Extra phone rotation from dragging, in radians
 };
 
-function Scene({ finish, shown, spin }: StageProps) {
+function Scene({ finish, aperture, shown, spin }: StageProps) {
   const invalidate = useThree((state) => state.invalidate);
   const position = useChapterPosition(invalidate);
 
   const phone = useRef<THREE.Group>(null);
+  const lens = useRef<THREE.Group>(null);
   const current = useRef<number | null>(null); // Smoothed chapter position
   const turn = useRef(0); // Smoothed drag rotation
 
@@ -46,6 +48,17 @@ function Scene({ finish, shown, spin }: StageProps) {
     phone.current?.rotation.set(pose.rotation[0], pose.rotation[1] + turn.current * presence(now, "finishes"), pose.rotation[2]);
     phone.current?.scale.setScalar(pose.scale);
 
+    // The aperture grows in while its chapter arrives
+    const place = (object: THREE.Group | null, amount: number, scale: number, y: number) => {
+      if (!object) return;
+      object.visible = amount > 0.01;
+      object.scale.setScalar(Math.max(amount, 0.001) * scale * squeeze);
+      object.position.set(narrow ? 0 : 1.75 * squeeze, narrow ? y : 0, 0);
+    };
+    const lensAmount = presence(now, "aperture");
+    place(lens.current, lensAmount, narrow ? 0.5 : 0.92, 1.25);
+    lens.current?.rotation.set(0.08, -0.35 + (1 - lensAmount) * 2, 0);
+
     const nextMode = Math.round(now) === chapters.indexOf("battery") ? "battery" : "wallpaper";
     if (nextMode !== mode) setMode(nextMode);
 
@@ -57,6 +70,9 @@ function Scene({ finish, shown, spin }: StageProps) {
     <>
       <group ref={phone}>
         <Phone finish={finish} mode={mode} shown={shown} />
+      </group>
+      <group ref={lens}>
+        <Aperture f={aperture} color={finish.body} />
       </group>
     </>
   );

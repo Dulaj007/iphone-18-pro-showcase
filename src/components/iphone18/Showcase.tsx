@@ -3,6 +3,7 @@
 import dynamic from "next/dynamic";
 import { Component, ReactNode, useRef, useState } from "react";
 import { ActivityName, activities, apertures, finishes } from "./content";
+import ApertureSection from "./sections/ApertureSection";
 import Header from "./sections/Header";
 import Hero from "./sections/Hero";
 import "./showcase.css";
@@ -24,7 +25,7 @@ class StageBoundary extends Component<{ children: ReactNode }, { failed: boolean
 /** The complete iPhone 18 Pro page. Holds the few choices the 3D stage reacts to. */
 export default function Showcase() {
   const [finish, setFinish] = useState(finishes[0]);
-  const [aperture] = useState(apertures[1].f);
+  const [aperture, setAperture] = useState(apertures[1].f);
   const [shown] = useState<ActivityName[]>(activities.map(({ name }) => name));
 
   // Rotation lives in a ref because it changes many times per second.
@@ -40,6 +41,7 @@ export default function Showcase() {
       <Header />
       <main>
         <Hero finish={finish} onFinish={setFinish} />
+        <ApertureSection value={aperture} onChange={setAperture} />
       </main>
     </div>
   );
