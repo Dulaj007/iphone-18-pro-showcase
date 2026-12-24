@@ -6,6 +6,7 @@ import { ActivityName, activities, finishes, ModelName } from "./content";
 import ApertureSection from "./sections/ApertureSection";
 import BatterySection from "./sections/BatterySection";
 import CameraSection from "./sections/CameraSection";
+import ChipSection from "./sections/ChipSection";
 import FinishSection from "./sections/FinishSection";
 import Header from "./sections/Header";
 import Hero from "./sections/Hero";
@@ -64,6 +65,7 @@ export default function Showcase() {
         <ApertureSection />
         <ZoomSection zoom={zoom} />
         <IslandSection shown={shown} onToggle={toggleActivity} />
+        <ChipSection />
         <BatterySection />
         <FinishSection finish={finish} onFinish={setFinish} spin={spin} />
         <SpecsSection />
