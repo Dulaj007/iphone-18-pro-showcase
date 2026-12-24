@@ -5,6 +5,7 @@ import { Component, ReactNode, useRef, useState } from "react";
 import { ActivityName, activities, finishes, ModelName } from "./content";
 import ApertureSection from "./sections/ApertureSection";
 import BatterySection from "./sections/BatterySection";
+import BuySection from "./sections/BuySection";
 import CameraSection from "./sections/CameraSection";
 import ChipSection from "./sections/ChipSection";
 import FinishSection from "./sections/FinishSection";
@@ -34,7 +35,7 @@ class StageBoundary extends Component<{ children: ReactNode }, { failed: boolean
 /** The complete iPhone 18 Pro page. Holds the few choices the 3D stage reacts to. */
 export default function Showcase() {
   const [finish, setFinish] = useState(finishes[0]);
-  const [model] = useState<ModelName>("pro");
+  const [model, setModel] = useState<ModelName>("pro");
   const [shown, setShown] = useState<ActivityName[]>(activities.map(({ name }) => name));
 
   // These change many times per second, so they live outside of React's state
@@ -70,6 +71,7 @@ export default function Showcase() {
         <BatterySection />
         <WaterSection finish={finish} />
         <FinishSection finish={finish} onFinish={setFinish} spin={spin} />
+        <BuySection finish={finish} onFinish={setFinish} model={model} onModel={setModel} />
         <SpecsSection />
       </main>
       <SiteFooter />

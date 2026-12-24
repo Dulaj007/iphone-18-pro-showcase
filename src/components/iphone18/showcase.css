@@ -180,6 +180,9 @@
 .ip18-toggles i::after { content: ""; position: absolute; left: 3px; top: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; transition: translate 0.5s var(--rise); }
 .ip18-toggles [aria-pressed="true"] i { background: #34c759; }
 .ip18-toggles [aria-pressed="true"] i::after { translate: 18px 0; }
+.ip18-button { display: inline-flex; align-items: center; min-height: 54px; padding: 0 30px; border-radius: 99px; background: var(--ink); font-weight: 600; text-decoration: none; white-space: nowrap; transition: scale 0.4s var(--rise); }
+.ip18-button:hover { scale: 1.04; }
+.ip18 .ip18-button { color: #0b0b0d; }
 
 /* ---------- Chip and battery ---------- */
 .ip18-facts { display: grid; grid-template-columns: 1fr 1fr; gap: 22px 30px; }
@@ -220,6 +223,29 @@
 .ip18-drag { position: absolute; inset: 12% 24% 18%; cursor: grab; touch-action: pan-y; border-radius: 40px; }
 .ip18-drag:active { cursor: grabbing; }
 .ip18-dock { position: relative; display: grid; justify-items: center; gap: 4px; font-size: 14px; color: var(--soft); }
+
+/* ---------- Pricing ---------- */
+.ip18-buy-pin { position: relative; height: auto; min-height: 100svh; justify-content: flex-end; padding-bottom: calc(44px + var(--corner)); }
+.ip18-buy { width: min(56%, 720px); display: grid; gap: 24px; padding: 38px; border-radius: 44px; }
+.ip18-buy h2 { font-size: clamp(34px, 3.8vw, 62px); }
+.ip18-options { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.ip18-options-four { grid-template-columns: repeat(4, 1fr); }
+.ip18-options legend, .ip18-buy-finish > span { padding: 0 0 10px; font-size: 15px; color: var(--soft); }
+.ip18-buy-finish strong { margin-left: 4px; color: var(--ink); }
+.ip18-options label { position: relative; cursor: pointer; }
+.ip18-options input { position: absolute; opacity: 0; pointer-events: none; }
+.ip18-options label > span { display: grid; gap: 2px; height: 100%; padding: 15px 18px; border-radius: 20px; background: rgba(0, 0, 0, 0.24); box-shadow: inset 0 0 0 1px var(--line); transition: background-color 0.3s, box-shadow 0.3s; }
+.ip18-options label:hover > span { background: rgba(255, 255, 255, 0.08); }
+.ip18-options input:checked + span { background: rgba(255, 255, 255, 0.14); box-shadow: inset 0 0 0 2px var(--ink); }
+.ip18-options input:focus-visible + span { outline: 3px solid var(--accent); outline-offset: 3px; }
+.ip18-options small, .ip18-options em { font-size: 14px; font-style: normal; color: var(--soft); }
+.ip18-buy-finish { display: flex; align-items: center; justify-content: space-between; }
+.ip18-buy-finish > span { padding: 0; }
+.ip18-total { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding-top: 22px; border-top: 1px solid var(--line); }
+.ip18-total b { display: block; font-size: clamp(44px, 4.6vw, 72px); line-height: 1; letter-spacing: -0.06em; font-variant-numeric: tabular-nums; animation: ip18-price 0.6s var(--rise); }
+.ip18-total p span { font-size: 15px; color: var(--soft); }
+@keyframes ip18-price { from { opacity: 0; transform: translateY(0.35em); filter: blur(6px); } }
+.ip18 .ip18-buy .ip18-note { margin: -8px 0 0; }
 
 /* ---------- Specs and footer ---------- */
 .ip18-specs { position: relative; z-index: 2; padding: 150px var(--gutter) 90px; background: linear-gradient(transparent, var(--bg) 130px); }
@@ -272,6 +298,12 @@
   .ip18-water-pin .ip18-film::after { background: linear-gradient(var(--bg) 13%, transparent 34%, transparent 54%, var(--bg) 87%); }
   .ip18-center h2 { top: 118px; translate: none; font-size: 21.5vw; }
   .ip18-drag { inset: 22% 14% 24%; }
+  .ip18-buy-pin { padding-top: 46svh; padding-inline: 10px; }
+  .ip18-buy { width: 100%; padding: 26px 18px; border-radius: 34px; gap: 20px; }
+  .ip18-options-four { grid-template-columns: 1fr 1fr; }
+  .ip18-options label > span { padding: 13px 14px; }
+  .ip18-total { flex-wrap: wrap; }
+  .ip18-total .ip18-button { padding: 0 22px; }
   .ip18-specs { padding-top: 110px; }
   .ip18-specs table { font-size: 14px; }
   .ip18-footer { grid-template-columns: 1fr; }
@@ -279,6 +311,7 @@
 
 /* Low windows: less air, so nothing runs out of the screen */
 @media (max-height: 760px) and (min-width: 761px) {
+  .ip18-buy { gap: 16px; padding: 26px 30px; }
   .ip18-copy { gap: 18px; }
   .ip18 .ip18-reveal h2 { font-size: clamp(34px, 7.4svh, 60px); }
   .ip18-copy-low { width: min(42%, 540px); }
