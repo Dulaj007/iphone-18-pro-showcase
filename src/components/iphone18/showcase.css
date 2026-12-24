@@ -123,6 +123,7 @@
 .ip18-film[data-mode="repeat"] video { transition: opacity 0.7s linear; }
 /* Soft edges towards the chapters above and below, and a quiet place for the text */
 .ip18-film::after { content: ""; position: absolute; inset: 0; background: linear-gradient(var(--bg), transparent 16%, transparent 84%, var(--bg)), radial-gradient(46% 62% at 14% 100%, color-mix(in srgb, var(--bg) 88%, transparent) 30%, transparent); }
+.ip18-film-right::after { background: linear-gradient(var(--bg), transparent 16%, transparent 84%, var(--bg)), linear-gradient(90deg, color-mix(in srgb, var(--bg) 94%, transparent) 14%, color-mix(in srgb, var(--bg) 78%, transparent) 36%, transparent 54%); }
 .ip18-part {
   position: absolute; padding-bottom: var(--line); font-size: 14px; font-weight: 500; white-space: nowrap; translate: -1px 0;
   opacity: 0; transform: translateY(14px); transition: opacity 0.7s, transform 0.9s var(--rise);
@@ -181,6 +182,9 @@
 .ip18-toggles [aria-pressed="true"] i::after { translate: 18px 0; }
 
 /* ---------- Chip and battery ---------- */
+.ip18-facts { display: grid; grid-template-columns: 1fr 1fr; gap: 22px 30px; }
+.ip18-facts dt { font-size: clamp(34px, 3.7vw, 60px); font-weight: 600; line-height: 1.05; letter-spacing: -0.055em; background: linear-gradient(100deg, #ffe3c9, #e9894a 60%, #ffd9b8); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.ip18-facts dd { max-width: 13em; font-size: 15px; line-height: 1.35; color: var(--soft); }
 .ip18-battery { display: flex; gap: 40px; }
 .ip18 .ip18-hours { display: grid; gap: 2px; }
 /* The number is filled like a glass, with two waves on top */
@@ -234,6 +238,7 @@
   .ip18-pin > .ip18-copy { align-self: flex-end; width: 100%; gap: 14px; }
   .ip18 h2 { font-size: clamp(34px, 10.4vw, 60px); }
   .ip18-film-box { top: 72px; left: -11vw; translate: none; width: 172vw; }
+  .ip18-film-right .ip18-film-box { left: auto; right: -14vw; }
   /* The picture ends at 72px + 96.7vw, so it has to be gone before that */
   .ip18-film::after { background: linear-gradient(var(--bg) 60px, transparent 140px, transparent 62vw, var(--bg) calc(68px + 96vw)); }
   .ip18-part { display: none; }
@@ -251,6 +256,8 @@
   .ip18-pills button { width: 52px; height: 52px; }
   .ip18-pin:has(> .ip18-copy):not(:has(.ip18-film)):not(.ip18-photo-pin)::before { content: ""; position: absolute; inset: 40% 0 0; background: linear-gradient(transparent, var(--bg) 34%); }
   .ip18-toggles button { padding: 0 16px 0 10px; min-height: 48px; gap: 9px; }
+  .ip18-facts { gap: 12px 20px; }
+  .ip18-facts dd { font-size: 14px; }
   .ip18-battery { gap: 28px; }
   .ip18-hours b { font-size: 31vw; }
 
