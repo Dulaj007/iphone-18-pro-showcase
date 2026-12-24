@@ -108,6 +108,26 @@
 .ip18-track i { display: block; height: 100%; background: var(--accent); }
 .ip18-scale { display: flex; justify-content: space-between; color: var(--soft); font-size: 14px; }
 
+/* ---------- Finishes ---------- */
+/* z-index 0 puts the big finish name behind the phone, like the hero title */
+.ip18-center { z-index: 0; flex-direction: column; justify-content: flex-end; text-align: center; }
+.ip18-center h2 { position: absolute; inset: 44% 0 auto; translate: 0 -50%; font-size: min(21vw, 46svh); letter-spacing: -0.06em; }
+.ip18-drag { position: absolute; inset: 20% 20% 24%; cursor: grab; touch-action: pan-y; }
+.ip18-drag:active { cursor: grabbing; }
+.ip18-dock { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px 26px; }
+.ip18-turn { display: flex; align-items: center; gap: 12px; font-weight: 600; }
+.ip18-turn input { width: 170px; height: 44px; accent-color: var(--accent); cursor: pointer; }
+
+/* ---------- Specs and footer ---------- */
+.ip18-specs { position: relative; z-index: 2; min-height: 100svh; padding: 110px var(--gutter) 80px; background: var(--bg); transition: background-color 0.8s; }
+.ip18-specs table { width: 100%; margin: 40px 0 18px; border-collapse: collapse; text-align: left; }
+.ip18-specs th, .ip18-specs td { padding: 15px 12px 15px 0; border-bottom: 1px solid var(--line); vertical-align: top; font-weight: 400; }
+.ip18-specs thead th { font-size: clamp(17px, 2vw, 27px); font-weight: 650; letter-spacing: -0.02em; }
+.ip18-specs tbody th { width: 26%; color: var(--soft); }
+.ip18-button { display: inline-flex; align-items: center; min-height: 50px; margin-top: 30px; padding: 0 28px; border-radius: 99px; background: var(--accent); font-weight: 650; text-decoration: none; }
+.ip18 .ip18-button { color: var(--on-accent); }
+.ip18-footer { position: relative; z-index: 2; display: grid; grid-template-columns: 1fr 1fr; gap: 16px 48px; padding: 36px var(--gutter) 96px; border-top: 1px solid var(--line); background: var(--bg); color: var(--soft); font-size: 14px; transition: background-color 0.8s; }
+
 /* ---------- Phones and narrow windows: 3D on top, text below ---------- */
 @media (max-aspect-ratio: 95/100), (max-width: 760px) {
   .ip18 { font-size: 16px; }
