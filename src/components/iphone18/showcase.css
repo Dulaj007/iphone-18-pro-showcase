@@ -114,6 +114,22 @@
 .ip18-copy-low h2 { font-size: clamp(34px, 3.9vw, 66px); }
 .ip18-copy-top { align-self: flex-start; }
 
+/* ---------- Films ---------- */
+.ip18-film { position: absolute; inset: 0; background: var(--bg); container-type: size; overflow: clip; transition: background-color 1.2s; }
+/* Keeps 16:9 and covers the chapter, so labels stay on their part at any window size */
+.ip18-film-box { position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: max(100cqw, 177.78cqh); aspect-ratio: 16 / 9; container-type: size; }
+.ip18-film-box img, .ip18-film-box video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.ip18-film .is-hidden { opacity: 0; }
+.ip18-film[data-mode="repeat"] video { transition: opacity 0.7s linear; }
+/* Soft edges towards the chapters above and below, and a quiet place for the text */
+.ip18-film::after { content: ""; position: absolute; inset: 0; background: linear-gradient(var(--bg), transparent 16%, transparent 84%, var(--bg)), radial-gradient(46% 62% at 14% 100%, color-mix(in srgb, var(--bg) 88%, transparent) 30%, transparent); }
+.ip18-part {
+  position: absolute; padding-bottom: var(--line); font-size: 14px; font-weight: 500; white-space: nowrap; translate: -1px 0;
+  opacity: 0; transform: translateY(14px); transition: opacity 0.7s, transform 0.9s var(--rise);
+}
+.ip18-part::after { content: ""; position: absolute; left: 1px; bottom: 0; width: 1px; height: calc(100% - 28px); background: linear-gradient(var(--ink), transparent); }
+.ip18-film[data-settled="true"] .ip18-part { opacity: 1; transform: none; }
+
 /* ---------- Controls ---------- */
 .ip18-finishes { display: flex; gap: 4px; }
 .ip18-finishes label { position: relative; display: grid; place-items: center; width: 48px; height: 48px; cursor: pointer; }
@@ -182,6 +198,10 @@
   .ip18-pin { padding: 84px var(--gutter) 84px; }
   .ip18-pin > .ip18-copy { align-self: flex-end; width: 100%; gap: 14px; }
   .ip18 h2 { font-size: clamp(34px, 10.4vw, 60px); }
+  .ip18-film-box { top: 72px; left: -11vw; translate: none; width: 172vw; }
+  /* The picture ends at 72px + 96.7vw, so it has to be gone before that */
+  .ip18-film::after { background: linear-gradient(var(--bg) 60px, transparent 140px, transparent 62vw, var(--bg) calc(68px + 96vw)); }
+  .ip18-part { display: none; }
 
   .ip18-pin:has(> .ip18-copy):not(:has(.ip18-film)):not(.ip18-photo-pin)::before { content: ""; position: absolute; inset: 40% 0 0; background: linear-gradient(transparent, var(--bg) 34%); }
   .ip18-toggles button { padding: 0 16px 0 10px; min-height: 48px; gap: 9px; }
@@ -200,6 +220,9 @@
   .ip18-copy { gap: 18px; }
   .ip18 .ip18-reveal h2 { font-size: clamp(34px, 7.4svh, 60px); }
   .ip18-copy-low { width: min(42%, 540px); }
+  /* The upper part of the film matters more than its lower edge */
+  .ip18-film[data-mode="intro"] .ip18-film-box { top: auto; bottom: 0; translate: -50% 0; }
+  .ip18-part { padding-bottom: min(var(--line), 8cqh); }
 }
 
 @media (prefers-reduced-motion: reduce) {
