@@ -20,7 +20,7 @@ export default function FinishPicker({ id, value, onChange }: FinishPickerProps)
             checked={finish.name === value}
             onChange={() => onChange(finish)}
           />
-          <span className="ip18-swatch" style={{ background: finish.body }} />
+          <span className="ip18-swatch" style={{ background: finish.swatch }} />
           <span className="ip18-sr">{finish.label}</span>
         </label>
       ))}
