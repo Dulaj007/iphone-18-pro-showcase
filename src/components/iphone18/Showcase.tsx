@@ -4,6 +4,7 @@ import dynamic from "next/dynamic";
 import { Component, ReactNode, useRef, useState } from "react";
 import { ActivityName, activities, finishes, ModelName } from "./content";
 import BatterySection from "./sections/BatterySection";
+import CameraSection from "./sections/CameraSection";
 import FinishSection from "./sections/FinishSection";
 import Header from "./sections/Header";
 import Hero from "./sections/Hero";
@@ -57,6 +58,7 @@ export default function Showcase() {
       <Header />
       <main>
         <Hero finish={finish} onFinish={setFinish} />
+        <CameraSection finish={finish} />
         <IslandSection shown={shown} onToggle={toggleActivity} />
         <BatterySection />
         <FinishSection finish={finish} onFinish={setFinish} spin={spin} />
