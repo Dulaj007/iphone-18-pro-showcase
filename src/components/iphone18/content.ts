@@ -10,40 +10,42 @@ export type FinishName = "burgundy" | "glacier" | "silver" | "black";
 export type Finish = {
   name: FinishName;
   label: string;
-  body: string;    // Aluminum frame and camera plateau
-  back: string;    // Ceramic Shield panel on the back
-  glow: string;    // Light lines of the wallpaper
-  screen: string;  // Dark base of the wallpaper
+  body: string; // Aluminum body
+  back: string; // Ceramic Shield panel on the back
+  swatch: string; // Colour of the button
 };
 
 export const finishes: Finish[] = [
-  { name: "burgundy", label: "Burgundy", body: "#69303c", back: "#582631", glow: "#ffc4cb", screen: "#4a1822" },
-  { name: "glacier", label: "Glacier", body: "#9db4d3", back: "#a9bdd9", glow: "#f1f7ff", screen: "#5d7da8" },
-  { name: "silver", label: "Silver", body: "#d9d9d6", back: "#e4e4e1", glow: "#ffffff", screen: "#8c8c8a" },
-  { name: "black", label: "Black", body: "#3a3c40", back: "#2b2c30", glow: "#c9ccd4", screen: "#22242a" },
+  { name: "burgundy", label: "Burgundy", body: "#6b2c3b", back: "#5a2430", swatch: "#7a3243" },
+  { name: "glacier", label: "Glacier", body: "#93add2", back: "#a4bcdc", swatch: "#a9c1e2" },
+  { name: "silver", label: "Silver", body: "#d6d6d3", back: "#dfdfdc", swatch: "#e2e2df" },
+  { name: "black", label: "Black", body: "#2e2f33", back: "#222327", swatch: "#3b3d42" },
 ];
 
 /** Page chapters in scroll order. The 3D stage has one pose for each of them. */
 export const chapters = [
-  "hero", "aperture", "lenses", "island", "chip", "battery", "finishes", "specs",
+  "hero", "camera", "aperture", "zoom", "island", "chip", "battery", "water", "finishes", "buy", "specs",
 ] as const;
 
 export type Chapter = (typeof chapters)[number];
 
-/** The four stops the Camera app offers, and what each one is good for. */
+export const WIDEST = 1.48;
+export const NARROWEST = 4;
+
+/** The four stops of the Camera app, and what each one is good for. */
 export const apertures = [
   { f: 1.48, title: "Low light", text: "Wide open. The most light reaches the sensor and the background melts away." },
-  { f: 1.8, title: "Portraits", text: "The balance Apple picks for portraits: plenty of light, natural depth." },
-  { f: 2.8, title: "Everyday depth", text: "More of the scene comes into focus while the subject still stands out." },
-  { f: 4, title: "Group photos", text: "The narrowest stop. People in the back row stay as sharp as the front." },
+  { f: 1.8, title: "Portraits", text: "Still bright, with a little more of the subject in focus." },
+  { f: 2.8, title: "Everyday depth", text: "The scene behind starts to tell its part of the story." },
+  { f: 4, title: "Group photos", text: "Six blades nearly closed. The back row stays as sharp as the front." },
 ];
 
 export const lenses = [
-  { mm: 13, zoom: "0.5x", name: "Fusion Ultra Wide", detail: "48MP, ƒ/2.2, 120° field of view" },
-  { mm: 24, zoom: "1x", name: "Fusion Main", detail: "48MP, variable ƒ/1.48 to ƒ/4.0" },
-  { mm: 48, zoom: "2x", name: "Main, 2x Telephoto", detail: "12MP optical quality" },
-  { mm: 100, zoom: "4x", name: "Fusion Telephoto", detail: "48MP, ƒ/2.8, tetraprism" },
-  { mm: 200, zoom: "8x", name: "Telephoto, 8x", detail: "12MP optical quality" },
+  { mm: 13, zoom: "0.5", name: "Fusion Ultra Wide", detail: "48MP, ƒ/2.2, 120° view" },
+  { mm: 24, zoom: "1", name: "Fusion Main", detail: "48MP, ƒ/1.48 to ƒ/4.0" },
+  { mm: 48, zoom: "2", name: "Main, 2x Telephoto", detail: "12MP optical quality" },
+  { mm: 100, zoom: "4", name: "Fusion Telephoto", detail: "48MP, ƒ/2.8, tetraprism" },
+  { mm: 200, zoom: "8", name: "8x Telephoto", detail: "12MP optical quality" },
 ];
 
 export type ActivityName = "timer" | "ride" | "music";
@@ -56,7 +58,7 @@ export const activities: { name: ActivityName; label: string }[] = [
 
 export const chipFacts = [
   { value: "2 nm", text: "process technology" },
-  { value: "Up to 40%", text: "faster graphics than A19 Pro" },
+  { value: "40%", text: "faster graphics than A19 Pro, at most" },
   { value: "32", text: "Neural Engine cores, twice as many as before" },
   { value: "3x", text: "the vapor chamber surface of iPhone 17 Pro" },
 ];
@@ -67,13 +69,27 @@ export const battery = [
   { model: "iPhone 18 Pro", hours: 36 },
 ];
 
+export type ModelName = "pro" | "max";
+
+export const models: { name: ModelName; label: string; size: string; extra: number }[] = [
+  { name: "pro", label: "iPhone 18 Pro", size: "6.3-inch display", extra: 0 },
+  { name: "max", label: "iPhone 18 Pro Max", size: "6.9-inch display", extra: 100 },
+];
+
+/** U.S. prices of iPhone 18 Pro. Pro Max costs 100 dollars more at every size. */
+export const storages = [
+  { label: "256GB", price: 1199 },
+  { label: "512GB", price: 1399 },
+  { label: "1TB", price: 1799 },
+  { label: "2TB", price: 2399 },
+];
+
 export const specs: { label: string; pro: string; max: string }[] = [
   { label: "Display", pro: "6.3-inch, 2622 x 1206", max: "6.9-inch, 2868 x 1320" },
-  { label: "Weight", pro: "211 g", max: "249 g" },
   { label: "Size", pro: "150.0 x 71.9 x 8.75 mm", max: "163.4 x 78.0 x 8.75 mm" },
+  { label: "Weight", pro: "211 g", max: "249 g" },
+  { label: "Chip", pro: "A20 Pro", max: "A20 Pro" },
   { label: "Video playback", pro: "Up to 36 hours", max: "Up to 45 hours" },
   { label: "Typical use", pro: "Up to 24 hours", max: "Up to 30 hours" },
-  { label: "Chip", pro: "A20 Pro", max: "A20 Pro" },
-  { label: "Storage", pro: "256GB to 2TB", max: "256GB to 2TB" },
-  { label: "Starting price", pro: "$1,199", max: "$1,299" },
+  { label: "Water resistance", pro: "IP68, 6 meters, 30 minutes", max: "IP68, 6 meters, 30 minutes" },
 ];

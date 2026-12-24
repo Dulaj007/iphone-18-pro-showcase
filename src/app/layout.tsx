@@ -1,13 +1,13 @@
 import type { Metadata, Viewport } from "next";
-import { Hanken_Grotesk } from "next/font/google";
+import { Geist } from "next/font/google";
 import { ReactNode } from "react";
 
-const font = Hanken_Grotesk({ subsets: ["latin"], variable: "--font-ip18", display: "swap" });
+const font = Geist({ subsets: ["latin"], variable: "--font-ip18", display: "swap" });
 
 export const metadata: Metadata = {
   title: "iPhone 18 Pro in 3D",
   description:
-    "An independent 3D design study of iPhone 18 Pro: open the six-blade aperture, take the A20 Pro apart and recolour the page with every finish.",
+    "An independent 3D design study of iPhone 18 Pro: watch the camera come apart, open its aperture, zoom across a valley and drop the phone into water.",
   authors: [{ name: "Dulaj" }],
   icons: { icon: "/icons/aperture.svg" },
 };

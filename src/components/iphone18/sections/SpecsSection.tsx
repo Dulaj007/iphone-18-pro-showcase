@@ -1,9 +1,10 @@
+import Reveal from "../Reveal";
 import { specs } from "../content";
 
 export default function SpecsSection() {
   return (
     <section id="specs" className="ip18-specs" aria-labelledby="specs-title">
-      <h2 id="specs-title">Pro or Pro Max</h2>
+      <Reveal><h2 id="specs-title">Side by side.</h2></Reveal>
       <table>
         <thead>
           <tr>
@@ -22,10 +23,7 @@ export default function SpecsSection() {
           ))}
         </tbody>
       </table>
-      <p className="ip18-note">U.S. prices. Battery figures are for eSIM-only models.</p>
-      <a className="ip18-button" href="https://www.apple.com/iphone-18-pro/" target="_blank" rel="noopener noreferrer">
-        See it at apple.com
-      </a>
+      <p className="ip18-note">Battery figures are for eSIM-only models.</p>
     </section>
   );
 }

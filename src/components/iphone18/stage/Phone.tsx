@@ -1,17 +1,19 @@
-import { useGLTF } from "@react-three/drei";
-import { useThree } from "@react-three/fiber";
-import { useEffect, useMemo } from "react";
+import { useGLTF, useTexture } from "@react-three/drei";
+import { useFrame } from "@react-three/fiber";
+import { RefObject, useEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
-import { ActivityName, Finish } from "../content";
-import { createScreenCanvas, drawScreen, ScreenMode } from "./screenTexture";
+import { Finish } from "../content";
+import { createMaterials, disposeMaterials, paint } from "./phoneMaterials";
+import { createScreen, SCREEN_RATIO, ScreenState } from "./screen";
 
-const MODEL = "/models/iphone17org.glb";
+const MODEL = "/models/phone.glb";
+const SHADOWS = "/models/phone-shadows.webp";
 useGLTF.preload(MODEL);
 
-// Size of the visible display in model units (meters)
-const SCREEN_W = 0.0722;
-const SCREEN_H = 0.1584;
-const SCREEN_R = 0.0112;
+// Size of the visible display, one unit is 100 mm
+const SCREEN_W = 0.722;
+const SCREEN_H = SCREEN_W * SCREEN_RATIO;
+const SCREEN_R = 0.112;
 
 /** Rounded rectangle whose texture coordinates run from 0 to 1. */
 function createScreenGeometry() {
@@ -20,12 +22,12 @@ function createScreenGeometry() {
   const r = SCREEN_R;
   const shape = new THREE.Shape();
   shape.moveTo(-x + r, -y);
-  shape.lineTo(x - r, -y).quadraticCurveTo(x, -y, x, -y + r);
-  shape.lineTo(x, y - r).quadraticCurveTo(x, y, x - r, y);
-  shape.lineTo(-x + r, y).quadraticCurveTo(-x, y, -x, y - r);
-  shape.lineTo(-x, -y + r).quadraticCurveTo(-x, -y, -x + r, -y);
+  shape.lineTo(x - r, -y).absarc(x - r, -y + r, r, -Math.PI / 2, 0, false);
+  shape.lineTo(x, y - r).absarc(x - r, y - r, r, 0, Math.PI / 2, false);
+  shape.lineTo(-x + r, y).absarc(-x + r, y - r, r, Math.PI / 2, Math.PI, false);
+  shape.lineTo(-x, -y + r).absarc(-x + r, -y + r, r, Math.PI, Math.PI * 1.5, false);
 
-  const geometry = new THREE.ShapeGeometry(shape, 16);
+  const geometry = new THREE.ShapeGeometry(shape, 24);
   const points = geometry.attributes.position;
   const uv = new Float32Array(points.count * 2);
   for (let i = 0; i < points.count; i++) {
@@ -36,87 +38,68 @@ function createScreenGeometry() {
   return geometry;
 }
 
-type PhoneProps = { finish: Finish; mode: ScreenMode; shown: ActivityName[] };
+type PhoneProps = {
+  finish: Finish;
+  screen: RefObject<ScreenState>; // What the display shows, read on every frame
+};
 
-/**
- * The phone. The free 17 Pro Max model has the same body as the 18 Pro, so it is
- * recoloured per finish and gets a new screen with the smaller Dynamic Island.
- */
-export default function Phone({ finish, mode, shown }: PhoneProps) {
+/** The phone: detailed model, materials per finish and a display that is drawn live. */
+export default function Phone({ finish, screen }: PhoneProps) {
   const { scene } = useGLTF(MODEL);
-  const invalidate = useThree((state) => state.invalidate);
+  const shadows = useTexture(SHADOWS);
+  const materials = useMemo(() => createMaterials(shadows), [shadows]);
+  const lastDraw = useRef(0);
 
-  // Copy the materials too, so the cached model keeps its original colours
-  const { model, materials } = useMemo(() => {
-    const model = scene.clone(true);
-    const materials = new Map<string, THREE.MeshStandardMaterial>();
-    model.traverse((child) => {
+  const model = useMemo(() => {
+    const copy = scene.clone(true);
+    copy.traverse((child) => {
       const mesh = child as THREE.Mesh;
       if (!mesh.isMesh) return;
-      const original = mesh.material as THREE.MeshStandardMaterial;
-      if (!materials.has(original.name)) materials.set(original.name, original.clone());
-      mesh.material = materials.get(original.name)!;
+      const name = (mesh.material as THREE.Material).name.replace(/^m_/, "");
+      mesh.material = materials[name] ?? materials.matte;
+      // Inner glass first, cover glass last
+      mesh.renderOrder = { g2: 1, g1: 2, fg: 2, cover: 3, Glass: 5 }[name] ?? 0;
     });
-    return { model, materials };
-  }, [scene]);
+    return copy;
+  }, [scene, materials]);
 
-  const screenGeometry = useMemo(createScreenGeometry, []);
-  const screenTexture = useMemo(() => {
-    const texture = new THREE.CanvasTexture(createScreenCanvas());
+  const geometry = useMemo(createScreenGeometry, []);
+  const display = useMemo(() => {
+    const painter = createScreen();
+    const texture = new THREE.CanvasTexture(painter.canvas);
     texture.colorSpace = THREE.SRGBColorSpace;
     texture.anisotropy = 8;
-    return texture;
+    return { painter, texture };
   }, []);
 
-  useEffect(() => {
-    const paint = (name: string, color: string, metalness: number, roughness: number) => {
-      const material = materials.get(name);
-      if (!material) return;
-      material.color.set(color);
-      material.metalness = metalness;
-      material.roughness = roughness;
-    };
-    paint("Metal_Body", finish.body, 0.7, 0.4);
-    paint("Metal_Camera_Frame", finish.body, 0.85, 0.25);
-    paint("Plastic_Body_Antena", finish.back, 0.1, 0.55);
-    paint("Frosted_Glass", finish.back, 0.15, 0.5);
-    paint("Frosted_Glass_Tint", finish.back, 0.15, 0.5);
-    paint("Metal", finish.body, 0.9, 0.2);
-    paint("Glass_Camera_Control", finish.body, 0.6, 0.2);
-    invalidate();
-  }, [finish, materials, invalidate]);
+  useEffect(() => paint(materials, finish), [materials, finish]);
 
-  useEffect(() => {
-    let cancelled = false;
-    const paint = () => {
-      if (cancelled) return;
-      drawScreen(screenTexture.image as HTMLCanvasElement, finish, mode, shown);
-      screenTexture.needsUpdate = true;
-      invalidate();
-    };
-    paint();
-    // Draw again once the web font is ready, canvas text does not update itself
-    document.fonts.ready.then(paint);
-    return () => {
-      cancelled = true;
-    };
-  }, [finish, mode, shown, screenTexture, invalidate]);
+  useFrame(() => {
+    const state = screen.current;
+    // 30 pictures per second are plenty for a display that is part of a scene.
+    // The scene clock starts again after every pause, so this uses the time of the page.
+    const time = performance.now() / 1000;
+    if (!state.visible || time - lastDraw.current < 1 / 31) return;
+    lastDraw.current = time;
+    display.painter.draw(state, finish, time);
+    display.texture.needsUpdate = true;
+  });
 
-  // The geometry belongs to the cached model, only free what was created here
+  // The geometry of the model belongs to the cache, only free what was created here
   useEffect(
     () => () => {
-      materials.forEach((material) => material.dispose());
-      screenGeometry.dispose();
-      screenTexture.dispose();
+      disposeMaterials(materials);
+      geometry.dispose();
+      display.texture.dispose();
     },
-    [materials, screenGeometry, screenTexture]
+    [materials, geometry, display]
   );
 
   return (
-    <group scale={20}>
+    <group scale={2}>
       <primitive object={model} />
-      <mesh geometry={screenGeometry} position={[0, 0, 0.0052]}>
-        <meshBasicMaterial map={screenTexture} toneMapped={false} />
+      <mesh geometry={geometry} position={[0, 0, 0.0455]} renderOrder={4}>
+        <meshBasicMaterial map={display.texture} toneMapped={false} />
       </mesh>
     </group>
   );

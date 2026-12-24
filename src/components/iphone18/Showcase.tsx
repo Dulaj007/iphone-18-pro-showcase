@@ -1,16 +1,13 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { Component, ReactNode, useCallback, useRef, useState } from "react";
-import { ActivityName, activities, apertures, finishes } from "./content";
-import ApertureSection from "./sections/ApertureSection";
+import { Component, ReactNode, useRef, useState } from "react";
+import { ActivityName, activities, finishes, ModelName } from "./content";
 import BatterySection from "./sections/BatterySection";
-import ChipSection from "./sections/ChipSection";
 import FinishSection from "./sections/FinishSection";
 import Header from "./sections/Header";
 import Hero from "./sections/Hero";
 import IslandSection from "./sections/IslandSection";
-import LensesSection from "./sections/LensesSection";
 import SiteFooter from "./sections/SiteFooter";
 import SpecsSection from "./sections/SpecsSection";
 import "./showcase.css";
@@ -32,12 +29,12 @@ class StageBoundary extends Component<{ children: ReactNode }, { failed: boolean
 /** The complete iPhone 18 Pro page. Holds the few choices the 3D stage reacts to. */
 export default function Showcase() {
   const [finish, setFinish] = useState(finishes[0]);
-  const [aperture, setAperture] = useState(apertures[1].f);
+  const [model] = useState<ModelName>("pro");
   const [shown, setShown] = useState<ActivityName[]>(activities.map(({ name }) => name));
 
-  // Rotation lives in a ref because it changes many times per second.
-  const spin = useRef(0);
-  const requestFrame = useCallback(() => window.dispatchEvent(new Event("scroll")), []);
+  // These change many times per second, so they live outside of React's state
+  const zoom = useRef(1);
+  const spin = useRef({ angle: 0, held: false });
 
   // Keeps the activities in their original order
   const toggleActivity = (name: ActivityName) =>
@@ -49,20 +46,20 @@ export default function Showcase() {
 
   return (
     <div className="ip18" data-finish={finish.name}>
+      <div className="ip18-air" aria-hidden="true">
+        <i /> <i /> <i />
+      </div>
       <div className="ip18-stage" aria-hidden="true">
         <StageBoundary>
-          <Stage finish={finish} aperture={aperture} shown={shown} spin={spin} />
+          <Stage finish={finish} shown={shown} model={model} zoom={zoom} spin={spin} />
         </StageBoundary>
       </div>
       <Header />
       <main>
         <Hero finish={finish} onFinish={setFinish} />
-        <ApertureSection value={aperture} onChange={setAperture} />
-        <LensesSection />
         <IslandSection shown={shown} onToggle={toggleActivity} />
-        <ChipSection />
         <BatterySection />
-        <FinishSection finish={finish} onFinish={setFinish} spin={spin} onSpin={requestFrame} />
+        <FinishSection finish={finish} onFinish={setFinish} spin={spin} />
         <SpecsSection />
       </main>
       <SiteFooter />

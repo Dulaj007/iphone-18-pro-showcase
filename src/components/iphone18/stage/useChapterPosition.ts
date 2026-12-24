@@ -8,7 +8,7 @@ import { chapters } from "../content";
  * Chapters taller than the screen hold their number while they are pinned.
  * The value lives in a ref, so scrolling never re-renders React.
  */
-export default function useChapterPosition(onChange: () => void) {
+export default function useChapterPosition() {
   const position = useRef(0);
 
   useEffect(() => {
@@ -23,7 +23,6 @@ export default function useChapterPosition(onChange: () => void) {
         if (rect.top <= 1) value = index + leaving;
       });
       position.current = Math.min(value, chapters.length - 1);
-      onChange();
     };
 
     read();
@@ -33,7 +32,7 @@ export default function useChapterPosition(onChange: () => void) {
       window.removeEventListener("scroll", read);
       window.removeEventListener("resize", read);
     };
-  }, [onChange]);
+  }, []);
 
   return position;
 }
