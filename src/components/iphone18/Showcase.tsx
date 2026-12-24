@@ -3,6 +3,7 @@
 import dynamic from "next/dynamic";
 import { Component, ReactNode, useRef, useState } from "react";
 import { ActivityName, activities, finishes, ModelName } from "./content";
+import ApertureSection from "./sections/ApertureSection";
 import BatterySection from "./sections/BatterySection";
 import CameraSection from "./sections/CameraSection";
 import FinishSection from "./sections/FinishSection";
@@ -11,6 +12,7 @@ import Hero from "./sections/Hero";
 import IslandSection from "./sections/IslandSection";
 import SiteFooter from "./sections/SiteFooter";
 import SpecsSection from "./sections/SpecsSection";
+import ZoomSection from "./sections/ZoomSection";
 import "./showcase.css";
 
 // WebGL only works in the browser. The text is readable before the 3D arrives.
@@ -59,6 +61,8 @@ export default function Showcase() {
       <main>
         <Hero finish={finish} onFinish={setFinish} />
         <CameraSection finish={finish} />
+        <ApertureSection />
+        <ZoomSection zoom={zoom} />
         <IslandSection shown={shown} onToggle={toggleActivity} />
         <BatterySection />
         <FinishSection finish={finish} onFinish={setFinish} spin={spin} />

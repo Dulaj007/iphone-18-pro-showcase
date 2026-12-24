@@ -130,6 +130,41 @@
 .ip18-part::after { content: ""; position: absolute; left: 1px; bottom: 0; width: 1px; height: calc(100% - 28px); background: linear-gradient(var(--ink), transparent); }
 .ip18-film[data-settled="true"] .ip18-part { opacity: 1; transform: none; }
 
+/* ---------- Aperture ---------- */
+.ip18-photo-pin { background: #050507; }
+.ip18-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.ip18-photo-pin::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(rgba(4, 4, 8, 0.72), transparent 40%, transparent 58%, rgba(4, 4, 8, 0.7)); pointer-events: none; }
+.ip18-photo-pin .ip18-copy { z-index: 1; width: min(70%, 900px); }
+.ip18-lens-panel {
+  position: absolute; z-index: 1; left: 50%; bottom: calc(40px + var(--corner)); translate: -50% 0; width: min(920px, 100% - var(--gutter) * 2);
+  display: grid; grid-template-columns: 196px 1fr; grid-template-rows: auto auto; gap: 4px 26px; align-items: center; padding: 16px 28px 16px 16px; border-radius: 40px;
+}
+.ip18-iris { grid-row: 1 / 3; width: 196px; height: 196px; }
+.ip18-lens-text { display: flex; align-items: center; gap: 26px; }
+.ip18-lens-text p { font-size: 16px; line-height: 1.4; color: rgba(255, 255, 255, 0.82); }
+.ip18-lens-text strong { color: var(--ink); }
+.ip18-stop { flex: 0 0 auto; width: 3.6em; font-size: 46px; font-weight: 600; letter-spacing: -0.05em; font-variant-numeric: tabular-nums; }
+.ip18-ruler { position: relative; height: 72px; overflow: hidden; border-radius: 18px; cursor: grab; touch-action: pan-y; user-select: none; -webkit-mask: linear-gradient(90deg, transparent, #000 22%, #000 78%, transparent); mask: linear-gradient(90deg, transparent, #000 22%, #000 78%, transparent); }
+.ip18-ruler:active { cursor: grabbing; }
+.ip18-ruler::after { content: ""; position: absolute; left: 50%; top: 4px; width: 3px; height: 38px; margin-left: -1.5px; border-radius: 3px; background: #ffd60a; }
+.ip18-ruler-strip { position: absolute; left: 50%; top: 0; height: 100%; transform: translateX(var(--shift, 0)); }
+.ip18-ruler-strip i { position: absolute; top: 16px; width: 1.5px; height: 14px; background: rgba(255, 255, 255, 0.45); }
+.ip18-ruler-strip i:nth-of-type(5n + 1) { top: 10px; height: 26px; background: #fff; }
+.ip18-ruler-strip b { position: absolute; bottom: 2px; translate: -50% 0; font-size: 14px; }
+
+/* ---------- Zoom ---------- */
+.ip18-zoom-pin { flex-direction: column; justify-content: space-between; text-align: center; padding-top: 92px; }
+.ip18-zoom-pin h2 { font-size: clamp(34px, 4.4vw, 74px); }
+.ip18-zoom-dock { display: grid; justify-items: center; gap: 14px; }
+.ip18-zoom-dock p { color: var(--soft); }
+.ip18-zoom-dock strong { color: var(--ink); }
+.ip18-pills { display: flex; gap: 4px; padding: 6px; border-radius: 99px; }
+.ip18-pills button { width: 58px; height: 58px; border: 0; border-radius: 50%; background: transparent; font-weight: 600; cursor: pointer; transition: background-color 0.3s, color 0.3s, scale 0.5s var(--rise); }
+.ip18-pills button:hover { background: rgba(255, 255, 255, 0.1); }
+.ip18-pills button span { opacity: 0; }
+.ip18-pills button[aria-pressed="true"] { background: rgba(0, 0, 0, 0.55); color: #ffd60a; scale: 1.08; }
+.ip18-pills button[aria-pressed="true"] span { opacity: 1; }
+
 /* ---------- Controls ---------- */
 .ip18-finishes { display: flex; gap: 4px; }
 .ip18-finishes label { position: relative; display: grid; place-items: center; width: 48px; height: 48px; cursor: pointer; }
@@ -203,6 +238,17 @@
   .ip18-film::after { background: linear-gradient(var(--bg) 60px, transparent 140px, transparent 62vw, var(--bg) calc(68px + 96vw)); }
   .ip18-part { display: none; }
 
+  .ip18-photo-pin > .ip18-copy { align-self: flex-start; width: 100%; }
+  .ip18-photo { object-position: 58% 50%; }
+  .ip18-lens-panel { bottom: 78px; grid-template-columns: 104px 1fr; gap: 2px 14px; padding: 14px; border-radius: 30px; }
+  .ip18-iris { grid-row: 1; width: 104px; height: 104px; }
+  .ip18-lens-text { display: block; }
+  .ip18-lens-text p { font-size: 14px; min-height: 4.2em; }
+  .ip18-stop { font-size: 34px; }
+  .ip18-ruler { grid-column: 1 / 3; }
+
+  .ip18-zoom-pin { padding-top: 96px; }
+  .ip18-pills button { width: 52px; height: 52px; }
   .ip18-pin:has(> .ip18-copy):not(:has(.ip18-film)):not(.ip18-photo-pin)::before { content: ""; position: absolute; inset: 40% 0 0; background: linear-gradient(transparent, var(--bg) 34%); }
   .ip18-toggles button { padding: 0 16px 0 10px; min-height: 48px; gap: 9px; }
   .ip18-battery { gap: 28px; }
