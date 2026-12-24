@@ -98,6 +98,16 @@
 .ip18-lenses span { color: var(--soft); font-size: 15px; }
 .ip18-lenses i { display: block; height: 5px; margin-top: 8px; border-radius: 9px; background: var(--accent); }
 
+/* ---------- Chip and battery ---------- */
+.ip18-facts { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 28px; }
+.ip18-facts dt { font-size: clamp(27px, 2.9vw, 42px); font-weight: 650; line-height: 1.1; letter-spacing: -0.035em; color: var(--accent); }
+.ip18-facts dd { font-size: 15px; line-height: 1.35; }
+.ip18-battery { display: grid; gap: 16px; }
+.ip18-battery p { display: flex; justify-content: space-between; gap: 12px; }
+.ip18-track { height: 34px; margin-top: 6px; border-radius: 11px; background: var(--line); overflow: hidden; }
+.ip18-track i { display: block; height: 100%; background: var(--accent); }
+.ip18-scale { display: flex; justify-content: space-between; color: var(--soft); font-size: 14px; }
+
 /* ---------- Phones and narrow windows: 3D on top, text below ---------- */
 @media (max-aspect-ratio: 95/100), (max-width: 760px) {
   .ip18 { font-size: 16px; }

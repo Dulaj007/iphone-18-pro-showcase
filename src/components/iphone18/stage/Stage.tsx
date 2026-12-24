@@ -6,6 +6,7 @@ import { RefObject, Suspense, useRef, useState } from "react";
 import * as THREE from "three";
 import { ActivityName, chapters, Finish } from "../content";
 import Aperture from "./Aperture";
+import Chip from "./Chip";
 import Phone from "./Phone";
 import { poseAt, presence } from "./poses";
 import useChapterPosition from "./useChapterPosition";
@@ -24,10 +25,12 @@ function Scene({ finish, aperture, shown, spin }: StageProps) {
 
   const phone = useRef<THREE.Group>(null);
   const lens = useRef<THREE.Group>(null);
+  const chip = useRef<THREE.Group>(null);
   const current = useRef<number | null>(null); // Smoothed chapter position
   const turn = useRef(0); // Smoothed drag rotation
 
   const [mode, setMode] = useState<ScreenMode>("wallpaper");
+  const [spread, setSpread] = useState(0);
 
   useFrame(({ size }, rawDelta) => {
     const delta = Math.min(rawDelta, 0.05); // Rendering pauses when nothing moves
@@ -48,7 +51,7 @@ function Scene({ finish, aperture, shown, spin }: StageProps) {
     phone.current?.rotation.set(pose.rotation[0], pose.rotation[1] + turn.current * presence(now, "finishes"), pose.rotation[2]);
     phone.current?.scale.setScalar(pose.scale);
 
-    // The aperture grows in while its chapter arrives
+    // The aperture and the chip grow in while their chapter arrives
     const place = (object: THREE.Group | null, amount: number, scale: number, y: number) => {
       if (!object) return;
       object.visible = amount > 0.01;
@@ -59,6 +62,12 @@ function Scene({ finish, aperture, shown, spin }: StageProps) {
     place(lens.current, lensAmount, narrow ? 0.5 : 0.92, 1.25);
     lens.current?.rotation.set(0.08, -0.35 + (1 - lensAmount) * 2, 0);
 
+    const chipAmount = presence(now, "chip");
+    place(chip.current, chipAmount, narrow ? 0.48 : 0.92, 1.15);
+    chip.current?.rotation.set(0.62, -0.55 + (now - chapters.indexOf("chip")) * 1.4, 0);
+
+    const nextSpread = Math.round(chipAmount * 100) / 100;
+    if (nextSpread !== spread) setSpread(nextSpread);
     const nextMode = Math.round(now) === chapters.indexOf("battery") ? "battery" : "wallpaper";
     if (nextMode !== mode) setMode(nextMode);
 
@@ -73,6 +82,9 @@ function Scene({ finish, aperture, shown, spin }: StageProps) {
       </group>
       <group ref={lens}>
         <Aperture f={aperture} color={finish.body} />
+      </group>
+      <group ref={chip}>
+        <Chip spread={spread} color={finish.body} />
       </group>
     </>
   );
