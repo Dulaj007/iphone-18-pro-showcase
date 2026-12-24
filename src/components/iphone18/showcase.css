@@ -202,6 +202,13 @@
 .ip18-hours span { display: grid; font-size: 15px; line-height: 1.35; }
 .ip18-hours strong { font-size: 20px; color: var(--ink); }
 
+/* ---------- Water ---------- */
+.ip18-water-pin { flex-direction: column; justify-content: space-between; text-align: center; padding-top: 96px; }
+.ip18-water-pin .ip18-film::after { background: linear-gradient(var(--bg), transparent 30%, transparent 66%, var(--bg)); }
+.ip18-water-foot { position: relative; max-width: 640px; }
+.ip18-water-foot strong { display: block; font-size: clamp(30px, 3.2vw, 52px); line-height: 1.1; letter-spacing: -0.05em; }
+.ip18-water-pin > .ip18-reveal { position: relative; }
+
 /* ---------- Finishes ---------- */
 /* z-index 0 puts the big finish name behind the phone, like the hero title */
 .ip18-center { z-index: 0; flex-direction: column; justify-content: flex-end; text-align: center; }
@@ -261,6 +268,8 @@
   .ip18-battery { gap: 28px; }
   .ip18-hours b { font-size: 31vw; }
 
+  .ip18-water-pin .ip18-film-box { top: 50%; left: 50%; translate: -50% -50%; width: 142svh; max-width: 330vw; }
+  .ip18-water-pin .ip18-film::after { background: linear-gradient(var(--bg) 13%, transparent 34%, transparent 54%, var(--bg) 87%); }
   .ip18-center h2 { top: 118px; translate: none; font-size: 21.5vw; }
   .ip18-drag { inset: 22% 14% 24%; }
   .ip18-specs { padding-top: 110px; }
