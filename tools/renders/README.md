@@ -18,7 +18,8 @@ blender -b -P film_camera.py -- burgundy 0-245 out/camera-burgundy
 ```
 
 The arguments of each script are explained in its first line. The films have two parts at 30 frames per second: frames
-0 to 95 play once, frames 96 to 245 repeat.
+0 to 95 play once, frames 96 to 245 repeat. If you change the camera path in `film_camera.py`, change it in
+`src/components/iphone18/stage/filmShot.ts` too: the 3D phone of the page lands on the first frame.
 
 Source files to download into `RENDER_DIR/assets` first: `phone-source.glb`
 ([Phone 17 Pro Max](https://sketchfab.com/3d-models/phone-17-pro-max-66809964eff043a39d553c3795995008) by Ranguel,

@@ -1,9 +1,9 @@
 import { useGLTF, useTexture } from "@react-three/drei";
-import { useFrame } from "@react-three/fiber";
+import { useFrame, useThree } from "@react-three/fiber";
 import { RefObject, useEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
 import { Finish } from "../content";
-import { createMaterials, disposeMaterials, paint } from "./phoneMaterials";
+import { createMaterials, disposeMaterials, lightParts, paint, setGrain } from "./phoneMaterials";
 import { createScreen, SCREEN_RATIO, ScreenState } from "./screen";
 
 const MODEL = "/models/phone.glb";
@@ -41,11 +41,13 @@ function createScreenGeometry() {
 type PhoneProps = {
   finish: Finish;
   screen: RefObject<ScreenState>; // What the display shows, read on every frame
+  near: RefObject<number>; // 1 when the camera fills the picture
 };
 
 /** The phone: detailed model, materials per finish and a display that is drawn live. */
-export default function Phone({ finish, screen }: PhoneProps) {
+export default function Phone({ finish, screen, near }: PhoneProps) {
   const { scene } = useGLTF(MODEL);
+  const stage = useThree((state) => state.scene);
   const shadows = useTexture(SHADOWS);
   const materials = useMemo(() => createMaterials(shadows), [shadows]);
   const lastDraw = useRef(0);
@@ -73,13 +75,15 @@ export default function Phone({ finish, screen }: PhoneProps) {
   }, []);
 
   useEffect(() => paint(materials, finish), [materials, finish]);
+  useEffect(() => lightParts(materials, stage), [materials, stage]);
 
   useFrame(() => {
+    setGrain(materials, near.current);
     const state = screen.current;
     // 30 pictures per second are plenty for a display that is part of a scene.
     // The scene clock starts again after every pause, so this uses the time of the page.
     const time = performance.now() / 1000;
-    if (!state.visible || time - lastDraw.current < 1 / 31) return;
+    if (time - lastDraw.current < 1 / 31) return;
     lastDraw.current = time;
     display.painter.draw(state, finish, time);
     display.texture.needsUpdate = true;

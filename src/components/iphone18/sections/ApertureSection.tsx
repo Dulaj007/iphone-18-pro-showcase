@@ -1,8 +1,8 @@
 "use client";
 
-import { KeyboardEvent, PointerEvent, useEffect, useRef, useState } from "react";
+import { KeyboardEvent, PointerEvent, useContext, useEffect, useRef, useState } from "react";
+import Chapter, { CurrentChapter } from "../Chapter";
 import FrameBlend from "../media/FrameBlend";
-import useInView from "../media/useInView";
 import Reveal from "../Reveal";
 import { apertures, NARROWEST, WIDEST } from "../content";
 
@@ -19,14 +19,13 @@ const ticks = Array.from({ length: 41 }, (_, i) => i / 40);
 
 /** A picture taken at any aperture. Drag the ruler and watch the blades and the background. */
 export default function ApertureSection() {
-  const section = useRef<HTMLElement>(null);
   const ruler = useRef<HTMLDivElement>(null);
   const value = useRef(0); // What is shown now, 0 is wide open
   const target = useRef(0);
   const touched = useRef(false);
   const grab = useRef<{ x: number; value: number } | null>(null);
   const [stop, setStop] = useState(WIDEST);
-  const visible = useInView(section);
+  const visible = useContext(CurrentChapter) === "aperture";
 
   useEffect(() => {
     if (!visible) return;
@@ -79,8 +78,7 @@ export default function ApertureSection() {
   const nearest = apertures.reduce((a, b) => (Math.abs(toValue(b.f) - toValue(stop)) < Math.abs(toValue(a.f) - toValue(stop)) ? b : a));
 
   return (
-    <section ref={section} id="aperture" className="ip18-chapter" aria-labelledby="aperture-title">
-      <div className="ip18-pin ip18-photo-pin" data-covers-stage>
+    <Chapter id="aperture" titleId="aperture-title" className="ip18-aperture">
         <FrameBlend frames={photos} value={value} width={1920} height={1080} className="ip18-photo" label="Chess pieces at night. The background gets sharper as the aperture closes." />
         <div className="ip18-copy ip18-copy-top">
           <Reveal><h2 id="aperture-title">Open it up. Close it down.</h2></Reveal>
@@ -124,7 +122,6 @@ export default function ApertureSection() {
             </div>
           </div>
         </div>
-      </div>
-    </section>
+    </Chapter>
   );
 }

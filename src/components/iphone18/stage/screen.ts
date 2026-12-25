@@ -5,7 +5,6 @@ const H = 1896;
 export const SCREEN_RATIO = H / W;
 
 export type ScreenState = {
-  visible: boolean; // False while a film covers the phone, then nothing is drawn
   mode: "lock" | "viewfinder" | "charging";
   shown: ActivityName[];
   zoom: number; // Position in the list of lenses, 1.5 is halfway between the second and the third

@@ -44,7 +44,7 @@ const looks: Record<string, Look> = {
   anod: { color: "#101013", metalness: 0.9, roughness: 0.36 },
   blade: { color: "#33353b", metalness: 1, roughness: 0.34 },
   gold: { color: "#e8b567", metalness: 1, roughness: 0.25 },
-  fb: { color: "#c9c8c4", roughness: 0.4 },
+  fb: { color: "#8d8a80", roughness: 0.4 },
   led: { color: "#ffb52e", roughness: 0.5, emissive: "#ff9a1f", emissiveIntensity: 0.35 },
   fg: { ...glass, color: "#fff6e2", opacity: 0.3, roughness: 0.05 },
   // Lens glass: nearly invisible, but its coating reflects green, violet and amber
@@ -54,6 +54,9 @@ const looks: Record<string, Look> = {
   Glass: { ...glass, opacity: 0.02, clearcoat: 1 },
   Glass_Lens: { color: "#07070c", roughness: 0.02, clearcoat: 1 },
 };
+
+/** How strongly these parts mirror the studio, compared with the rest of the phone */
+const mirrors: Record<string, number> = { g1: 3, g2: 3, blk: 0.3, matte: 0.35, screen: 0.3 };
 
 /** Large even surfaces without a place in the shadow texture */
 const flat = new Set(["screen", "back", "logo"]);
@@ -73,11 +76,28 @@ export function createMaterials(shadows: THREE.Texture): PhoneMaterials {
     }
     if (name === "body" || name === "anod" || name === "back") {
       material.normalMap = grain;
-      material.normalScale.setScalar(name === "body" ? 0.16 : 0.07);
     }
     materials[name] = material;
   }
   return materials;
+}
+
+/** Gives the parts with a strength of their own the same light as the scene. */
+export function lightParts(materials: PhoneMaterials, scene: THREE.Scene) {
+  for (const [name, strength] of Object.entries(mirrors)) {
+    materials[name].envMap = scene.environment;
+    materials[name].envMapIntensity = scene.environmentIntensity * strength;
+    materials[name].envMapRotation = scene.environmentRotation; // The same object, so both turn together
+    materials[name].needsUpdate = true;
+  }
+}
+
+/** Seen from close up the grain would look like leather, so it is gone early. `near` runs from 0 to 1. */
+export function setGrain(materials: PhoneMaterials, near: number) {
+  const grain = Math.max(0, 1 - near * 4);
+  materials.body.normalScale.setScalar(0.08 * grain);
+  materials.anod.normalScale.setScalar(0.07 * grain);
+  materials.back.normalScale.setScalar(0.07 * grain);
 }
 
 export function paint(materials: PhoneMaterials, finish: Finish) {

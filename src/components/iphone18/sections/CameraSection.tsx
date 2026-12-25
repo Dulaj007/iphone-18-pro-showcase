@@ -1,4 +1,5 @@
-import { CSSProperties } from "react";
+import { CSSProperties, RefObject } from "react";
+import Chapter from "../Chapter";
 import Film from "../media/Film";
 import Reveal from "../Reveal";
 import { Finish } from "../content";
@@ -10,32 +11,30 @@ const parts = [
   { label: "Six-blade aperture", x: 34.6, y: 34.5, line: 15 },
 ];
 
-/** The Main camera rises out of the phone and comes apart. */
-export default function CameraSection({ finish }: { finish: Finish }) {
+/** The Main camera rises out of the phone and comes apart. The film starts where the 3D phone has just arrived. */
+export default function CameraSection({ finish, clock }: { finish: Finish; clock: RefObject<number> }) {
   return (
-    <section id="camera" className="ip18-chapter" aria-labelledby="camera-title">
-      <div className="ip18-pin" data-covers-stage>
-        <Film name={`camera-${finish.name}`} mode="intro">
-          {parts.map(({ label, x, y, line }, i) => (
-            <span
-              key={label}
-              className="ip18-part"
-              style={{ left: `${x}%`, bottom: `${100 - y}%`, "--line": `${line}cqh`, transitionDelay: `${i * 140}ms` } as CSSProperties}
-            >
-              {label}
-            </span>
-          ))}
-        </Film>
-        <div className="ip18-copy ip18-copy-low">
-          <Reveal><h2 id="camera-title">There is a machine in there.</h2></Reveal>
-          <Reveal delay={120}>
-            <p>
-              For the first time, six blades sit inside the Main camera of an iPhone. They open to ƒ/1.48 when it is
-              dark and close to ƒ/4.0 when everything should be sharp.
-            </p>
-          </Reveal>
-        </div>
+    <Chapter id="camera" titleId="camera-title">
+      <Film name={`camera-${finish.name}`} clock={clock}>
+        {parts.map(({ label, x, y, line }, i) => (
+          <span
+            key={label}
+            className="ip18-part"
+            style={{ left: `${x}%`, bottom: `${100 - y}%`, "--line": `${line}cqh`, transitionDelay: `${i * 140}ms` } as CSSProperties}
+          >
+            {label}
+          </span>
+        ))}
+      </Film>
+      <div className="ip18-copy ip18-copy-low">
+        <Reveal><h2 id="camera-title">There is a machine in there.</h2></Reveal>
+        <Reveal delay={120}>
+          <p>
+            For the first time, six blades sit inside the Main camera of an iPhone. They open to ƒ/1.48 when it is
+            dark and close to ƒ/4.0 when everything should be sharp.
+          </p>
+        </Reveal>
       </div>
-    </section>
+    </Chapter>
   );
 }
