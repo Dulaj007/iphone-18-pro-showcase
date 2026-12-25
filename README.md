@@ -9,7 +9,6 @@ a browser cannot draw in real time. Nothing on the page stands still, even when 
 - **Zoom:** five focal lengths in the viewfinder of the 3D phone
 - **Dynamic Island:** switch up to three Live Activities on and off
 - **A20 Pro:** the vapor chamber lifts off and the package opens down to the silicon
-- **Water:** the phone hits the water in slow motion
 - **Finishes and pricing:** four finishes recolour the phone, the films and the light of the page
 
 It is also part of [iphone-showcase](https://github.com/Dulaj007/iphone-showcase), where a switch
