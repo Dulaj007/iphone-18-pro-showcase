@@ -29,6 +29,24 @@ export const chapters = [
 
 export type Chapter = (typeof chapters)[number];
 
+/**
+ * The scroll plan, in screens of scrolling.
+ * `blend`: the chapter appears in place, on top of the one before, over this distance. Without it the chapter
+ * simply follows below. `stay`: how long it stands still. `covers`: a film or a photo hides the 3D phone.
+ */
+export const plan: Record<Chapter, { blend?: number; stay: number; covers?: boolean }> = {
+  hero: { stay: 0 },
+  camera: { blend: 1.15, stay: 0.9, covers: true },
+  aperture: { blend: 0.6, stay: 1, covers: true },
+  zoom: { blend: 0.6, stay: 0.8 },
+  island: { stay: 0.8 },
+  chip: { blend: 0.6, stay: 0.9, covers: true },
+  battery: { blend: 0.6, stay: 0.7 },
+  finishes: { blend: 1.1, stay: 0.8 }, // Shares the scene and the phone of the battery
+  buy: { stay: 0 },
+  specs: { stay: 0 },
+};
+
 export const WIDEST = 1.48;
 export const NARROWEST = 4;
 
