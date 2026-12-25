@@ -1,3 +1,4 @@
+import Chapter from "../Chapter";
 import Reveal from "../Reveal";
 import { activities, ActivityName } from "../content";
 
@@ -6,8 +7,7 @@ type IslandSectionProps = { shown: ActivityName[]; onToggle: (name: ActivityName
 /** Switches Live Activities on and off on the display of the 3D phone. */
 export default function IslandSection({ shown, onToggle }: IslandSectionProps) {
   return (
-    <section id="island" className="ip18-chapter" aria-labelledby="island-title">
-      <div className="ip18-pin">
+    <Chapter id="island" titleId="island-title">
         <div className="ip18-copy">
           <Reveal><h2 id="island-title">Smaller island. More going on.</h2></Reveal>
           <Reveal delay={100}>
@@ -24,7 +24,6 @@ export default function IslandSection({ shown, onToggle }: IslandSectionProps) {
             ))}
           </Reveal>
         </div>
-      </div>
-    </section>
+    </Chapter>
   );
 }

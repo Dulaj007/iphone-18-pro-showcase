@@ -1,7 +1,7 @@
 "use client";
 
-import { RefObject, useEffect, useRef, useState } from "react";
-import useInView from "../media/useInView";
+import { RefObject, useContext, useEffect, useState } from "react";
+import Chapter, { CurrentChapter } from "../Chapter";
 import Reveal from "../Reveal";
 import { lenses } from "../content";
 
@@ -9,10 +9,9 @@ const HOLD = 2600; // Milliseconds each lens is shown before the next one follow
 
 /** Zooms through all five focal lengths on the display of the 3D phone. */
 export default function ZoomSection({ zoom }: { zoom: RefObject<number> }) {
-  const section = useRef<HTMLElement>(null);
   const [lens, setLens] = useState(1);
   const [touched, setTouched] = useState(false);
-  const visible = useInView(section, "0px", 0.35);
+  const visible = useContext(CurrentChapter) === "zoom";
 
   // Glide to the chosen lens
   useEffect(() => {
@@ -39,8 +38,7 @@ export default function ZoomSection({ zoom }: { zoom: RefObject<number> }) {
   const { name, mm, detail } = lenses[lens];
 
   return (
-    <section ref={section} id="zoom" className="ip18-chapter" aria-labelledby="zoom-title">
-      <div className="ip18-pin ip18-zoom-pin">
+    <Chapter id="zoom" titleId="zoom-title" className="ip18-zoom">
         <Reveal><h2 id="zoom-title">From the valley to the church tower.</h2></Reveal>
         <div className="ip18-zoom-dock">
           <div className="ip18-pills" role="group" aria-label="Zoom">
@@ -63,7 +61,6 @@ export default function ZoomSection({ zoom }: { zoom: RefObject<number> }) {
             <strong>{name}</strong> {mm} mm. {detail}
           </p>
         </div>
-      </div>
-    </section>
+    </Chapter>
   );
 }
