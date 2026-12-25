@@ -2,19 +2,20 @@
 
 import dynamic from "next/dynamic";
 import { Component, ReactNode, useRef, useState } from "react";
+import { CurrentChapter } from "./Chapter";
 import { ActivityName, activities, finishes, ModelName } from "./content";
 import ApertureSection from "./sections/ApertureSection";
-import BatterySection from "./sections/BatterySection";
 import BuySection from "./sections/BuySection";
 import CameraSection from "./sections/CameraSection";
 import ChipSection from "./sections/ChipSection";
-import FinishSection from "./sections/FinishSection";
 import Header from "./sections/Header";
 import Hero from "./sections/Hero";
 import IslandSection from "./sections/IslandSection";
+import PowerSection from "./sections/PowerSection";
 import SiteFooter from "./sections/SiteFooter";
 import SpecsSection from "./sections/SpecsSection";
 import ZoomSection from "./sections/ZoomSection";
+import useChapters from "./useChapters";
 import "./showcase.css";
 
 // WebGL only works in the browser. The text is readable before the 3D arrives.
@@ -35,11 +36,13 @@ class StageBoundary extends Component<{ children: ReactNode }, { failed: boolean
 export default function Showcase() {
   const [finish, setFinish] = useState(finishes[0]);
   const [model, setModel] = useState<ModelName>("pro");
+  const { position, chapter } = useChapters();
   const [shown, setShown] = useState<ActivityName[]>(activities.map(({ name }) => name));
 
   // These change many times per second, so they live outside of React's state
   const zoom = useRef(1);
   const spin = useRef({ angle: 0, held: false });
+  const film = useRef(0); // Seconds of the camera film
 
   // Keeps the activities in their original order
   const toggleActivity = (name: ActivityName) =>
@@ -56,22 +59,23 @@ export default function Showcase() {
       </div>
       <div className="ip18-stage" aria-hidden="true">
         <StageBoundary>
-          <Stage finish={finish} shown={shown} model={model} zoom={zoom} spin={spin} />
+          <Stage finish={finish} shown={shown} model={model} chapter={chapter} position={position} zoom={zoom} spin={spin} film={film} />
         </StageBoundary>
       </div>
       <Header />
-      <main>
-        <Hero finish={finish} onFinish={setFinish} />
-        <CameraSection finish={finish} />
-        <ApertureSection />
-        <ZoomSection zoom={zoom} />
-        <IslandSection shown={shown} onToggle={toggleActivity} />
-        <ChipSection />
-        <BatterySection />
-        <FinishSection finish={finish} onFinish={setFinish} spin={spin} />
-        <BuySection finish={finish} onFinish={setFinish} model={model} onModel={setModel} />
-        <SpecsSection />
-      </main>
+      <CurrentChapter value={chapter}>
+        <main>
+          <Hero finish={finish} onFinish={setFinish} />
+          <CameraSection finish={finish} clock={film} />
+          <ApertureSection />
+          <ZoomSection zoom={zoom} />
+          <IslandSection shown={shown} onToggle={toggleActivity} />
+          <ChipSection />
+          <PowerSection finish={finish} onFinish={setFinish} spin={spin} />
+          <BuySection finish={finish} onFinish={setFinish} model={model} onModel={setModel} />
+          <SpecsSection />
+        </main>
+      </CurrentChapter>
       <SiteFooter />
     </div>
   );
