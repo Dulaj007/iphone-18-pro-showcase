@@ -2,7 +2,6 @@ const links = [
   { href: "#camera", label: "Camera" },
   { href: "#chip", label: "Chip" },
   { href: "#battery", label: "Battery" },
-  { href: "#water", label: "Water" },
   { href: "#finishes", label: "Finishes" },
   { href: "#specs", label: "Specs" },
 ];

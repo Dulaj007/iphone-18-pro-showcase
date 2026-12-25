@@ -24,7 +24,7 @@ export const finishes: Finish[] = [
 
 /** Page chapters in scroll order. The 3D stage has one pose for each of them. */
 export const chapters = [
-  "hero", "camera", "aperture", "zoom", "island", "chip", "battery", "water", "finishes", "buy", "specs",
+  "hero", "camera", "aperture", "zoom", "island", "chip", "battery", "finishes", "buy", "specs",
 ] as const;
 
 export type Chapter = (typeof chapters)[number];

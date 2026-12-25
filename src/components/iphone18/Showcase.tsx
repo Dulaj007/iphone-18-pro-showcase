@@ -14,7 +14,6 @@ import Hero from "./sections/Hero";
 import IslandSection from "./sections/IslandSection";
 import SiteFooter from "./sections/SiteFooter";
 import SpecsSection from "./sections/SpecsSection";
-import WaterSection from "./sections/WaterSection";
 import ZoomSection from "./sections/ZoomSection";
 import "./showcase.css";
 
@@ -69,7 +68,6 @@ export default function Showcase() {
         <IslandSection shown={shown} onToggle={toggleActivity} />
         <ChipSection />
         <BatterySection />
-        <WaterSection finish={finish} />
         <FinishSection finish={finish} onFinish={setFinish} spin={spin} />
         <BuySection finish={finish} onFinish={setFinish} model={model} onModel={setModel} />
         <SpecsSection />
